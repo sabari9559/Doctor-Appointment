@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync - Doctor Appointment Booking</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> CareSync
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#doctors">Find a Doctor</a></li>
+            <li><a href="#specialties">Specialties</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button class="btn btn-outline">Log In</button>
+            <button class="btn btn-primary">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Find and Book the <span class="highlight">Best Doctors</span> Near You</h1>
+            <p>Skip the waiting room. Book your next health appointment online instantly with verified top-tier medical professionals.</p>
+            <div class="search-bar">
+                <div class="search-input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Condition, procedure, or doctor name">
+                </div>
+                <div class="search-input">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="City, state, or zip code">
+                </div>
+                <button class="btn btn-primary search-btn">Search</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glass-card stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <div class="stat-info">
+                    <h3>500+</h3>
+                    <p>Verified Doctors</p>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Doctor smiling" class="main-img">
+        </div>
+    </header>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="section-header">
+            <h2>Recommended Specialists</h2>
+            <p>Our top-rated practitioners across all specialties</p>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="cardiology">Cardiology</button>
+            <button class="filter-btn" data-filter="neurology">Neurology</button>
+            <button class="filter-btn" data-filter="pediatrics">Pediatrics</button>
+            <button class="filter-btn" data-filter="dentistry">Dentistry</button>
+        </div>
+
+        <div class="doctor-grid" id="doctor-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Book Appointment</h2>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="doctor-summary" id="modal-doctor-summary">
+                    <!-- Injected by JS -->
+                </div>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Time</label>
+                        <div class="time-slots">
+                            <div class="time-slot">09:00 AM</div>
+                            <div class="time-slot">10:30 AM</div>
+                            <div class="time-slot active">11:00 AM</div>
+                            <div class="time-slot">01:00 PM</div>
+                            <div class="time-slot">03:30 PM</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-name">Patient Name</label>
+                        <input type="text" id="patient-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reason">Reason for Visit</label>
+                        <textarea id="reason" rows="3" placeholder="Briefly describe your symptoms or reason for visit" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+                </form>
+            </div>
+            <div class="success-message" id="success-message" style="display: none;">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Appointment Confirmed!</h3>
+                <p>Your appointment has been successfully booked. We've sent the details to your email.</p>
+                <button class="btn btn-primary" id="close-success">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
